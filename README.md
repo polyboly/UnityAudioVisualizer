@@ -2,7 +2,7 @@
 
 ![Demo](./Pictures~/SmartAssistantAudioDemoHD.png)
 
-This is a package than handles audio processing and visualization. Anyone can use this package in any way they want as long as they credit the author(s) and also respect the [license](LICENSE) agreement.
+This is a package that handles audio processing and visualization. Anyone can use this package in any way they want as long as they credit the author(s) and also respect the [license](LICENSE) agreement.
 
 - [Unity Audio Visualizer](#unity-audio-visualizer)
     - [Audio Visualizer](#audio-visualizer)
@@ -14,7 +14,7 @@ This is a package than handles audio processing and visualization. Anyone can us
 
 ### Audio Visualizer
 
-The audio visualizer is made using custom VFX Graph and custom Shader (Wireframe Shader). It also utilizes Unity's Job System and Burst Compiler to manipulate each triangles of the mesh of the audio visualizer.
+The audio visualizer is made using custom VFX Graph and custom Shader (Wireframe Shader). It also utilizes Unity's Job System and Burst Compiler to manipulate each triangle of the mesh of the audio visualizer.
 
 ## Installation
 
@@ -24,7 +24,7 @@ External dependencies:
 
 - VX Util ([UnityUtil](https://github.com/voxell-tech/UnityUtil))
 
-1. Setup a project with URP as it's SRP.
+1. Setup a project with URP as its SRP.
 2. Clone the [UnityUtil](https://github.com/voxell-tech/UnityUtil) repository into your `Packages` folder.
 3. Clone this repository into your `Packages` folder.
 4. And you are ready to go!

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Voxell.Audio
@@ -10,11 +11,18 @@ namespace Voxell.Audio
         public float[] samples;
         public int freqSize;
         public int bandAverage;
+        public float inverseBandAverage;
         public int[] bandDistribution;
 
         public AudioProcessor(ref AudioSource source, ref AudioProfile profile)
         {
-            Debug.Assert(profile.frequencyRange > profile.bandSize, "Number of triangles should not exceed frequency range.");
+            if (source == null) throw new ArgumentNullException(nameof(source));
+            if (profile == null) throw new ArgumentNullException(nameof(profile));
+            if (profile.sampleSize <= 0) throw new ArgumentOutOfRangeException(nameof(profile.sampleSize));
+            if (profile.bandSize <= 0) throw new ArgumentOutOfRangeException(nameof(profile.bandSize));
+            if (profile.sampleSize < profile.bandSize)
+                throw new ArgumentException("Sample size must be greater than or equal to band size.");
+
             this.source = source;
             this.profile = profile;
 
@@ -32,6 +40,7 @@ namespace Voxell.Audio
             }
 
             bandAverage = Mathf.Max(1, freqSize / profile.bandSize);
+            inverseBandAverage = 1.0f / bandAverage;
 
             bandDistribution = new int[profile.bandSize + 1];
             bandDistribution[0] = 0;
