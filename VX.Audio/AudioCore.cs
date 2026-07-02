@@ -15,15 +15,18 @@ namespace Voxell.Audio
             InitAudioVisualizer();
         }
 
-        void Update() => UpdateAgentInteraction();
-        void FixedUpdate() => UpdateAudioVisualizer();
+        void Update()
+        {
+            UpdateAgentInteraction();
+            UpdateAudioVisualizer();
+        }
 
         internal static class ShaderPropertyId
         {
             public static readonly int sampleCount = Shader.PropertyToID("sampleCount");
             public static readonly int transform = Shader.PropertyToID("transform");
             public static readonly int oldTransform = Shader.PropertyToID("oldTransform");
-            public static readonly int framRate = Shader.PropertyToID("framRate");
+            public static readonly int frameRate = Shader.PropertyToID("frameRate");
         }
 
         internal static class ShaderBufferId
@@ -31,7 +34,7 @@ namespace Voxell.Audio
             public static readonly int cb_samplePoints = Shader.PropertyToID("cb_samplePoints");
             public static readonly int cb_position = Shader.PropertyToID("cb_position");
             public static readonly int cb_oldPosition = Shader.PropertyToID("cb_oldPosition");
-            public static readonly int cb_normal = Shader.PropertyToID("cb_normal;");
+            public static readonly int cb_normal = Shader.PropertyToID("cb_normal");
             public static readonly int tex_positionMap = Shader.PropertyToID("tex_positionMap");
             public static readonly int tex_velocityMap = Shader.PropertyToID("tex_velocityMap");
             public static readonly int tex_normalMap = Shader.PropertyToID("tex_normalMap");
